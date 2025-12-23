@@ -1,0 +1,91 @@
+[gd_scene load_steps=3 format=3 uid="uid://cynp6gtw3qi5q"]
+
+[ext_resource type="Script" uid="uid://xoayh6r4iq32" path="res://scripts/room.gd" id="1_errlg"]
+[ext_resource type="Script" uid="uid://dicb4fbi5hnis" path="res://scripts/pomodoro_ui.gd" id="2_ffxv4"]
+
+[node name="room" type="Node2D" node_paths=PackedStringArray("peer_list")]
+script = ExtResource("1_errlg")
+peer_list = NodePath("PomodoroUI/Control/VBoxContainer")
+
+[node name="PomodoroUI" type="CanvasLayer" parent="." node_paths=PackedStringArray("pomodoro_button", "short_break_button", "long_break_button", "start_pause_ready_button", "timer_label", "decrement_timer")]
+script = ExtResource("2_ffxv4")
+pomodoro_button = NodePath("Control/Pomodoro")
+short_break_button = NodePath("Control/ShortBreak")
+long_break_button = NodePath("Control/LongBreak")
+start_pause_ready_button = NodePath("Control/StartPause")
+timer_label = NodePath("Control/TimerLabel")
+decrement_timer = NodePath("UpdateTimer")
+
+[node name="Control" type="Control" parent="PomodoroUI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PomodoroUI/Control"]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 1.0
+offset_bottom = -349.0
+grow_vertical = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="PomodoroUI/Control/VBoxContainer"]
+layout_mode = 2
+text = "connections:"
+fit_content = true
+autowrap_mode = 0
+
+[node name="Timer" type="Timer" parent="PomodoroUI/Control"]
+
+[node name="TimerLabel" type="RichTextLabel" parent="PomodoroUI/Control"]
+layout_mode = 0
+offset_left = 508.0
+offset_top = 342.0
+offset_right = 584.0
+offset_bottom = 377.0
+text = "25:00"
+
+[node name="Pomodoro" type="Button" parent="PomodoroUI/Control"]
+layout_mode = 0
+offset_left = 197.0
+offset_top = 237.0
+offset_right = 374.0
+offset_bottom = 268.0
+text = "pomodoro"
+
+[node name="ShortBreak" type="Button" parent="PomodoroUI/Control"]
+layout_mode = 0
+offset_left = 420.0
+offset_top = 233.0
+offset_right = 597.0
+offset_bottom = 264.0
+text = "short break"
+
+[node name="LongBreak" type="Button" parent="PomodoroUI/Control"]
+layout_mode = 0
+offset_left = 646.0
+offset_top = 232.0
+offset_right = 823.0
+offset_bottom = 263.0
+text = "long break"
+
+[node name="StartPause" type="Button" parent="PomodoroUI/Control"]
+layout_mode = 0
+offset_left = 439.0
+offset_top = 420.0
+offset_right = 616.0
+offset_bottom = 451.0
+text = "start"
+
+[node name="RPCTest" type="Button" parent="PomodoroUI/Control"]
+layout_mode = 0
+offset_left = 900.0
+offset_top = 578.0
+offset_right = 1077.0
+offset_bottom = 609.0
+text = "test"
+
+[node name="UpdateTimer" type="Timer" parent="PomodoroUI"]

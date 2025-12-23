@@ -1,0 +1,57 @@
+[gd_scene load_steps=5 format=3 uid="uid://ceybrvxy8chbi"]
+
+[ext_resource type="Script" uid="uid://c250ia4cn0rmw" path="res://scripts/host_server.gd" id="1_5mbse"]
+[ext_resource type="Script" uid="uid://br5d6c64f77ck" path="res://scripts/solo.gd" id="1_r3g3c"]
+[ext_resource type="PackedScene" uid="uid://cynp6gtw3qi5q" path="res://scenes/room.tscn" id="2_3vvtq"]
+[ext_resource type="Script" uid="uid://craw16ogv4u3c" path="res://scripts/join.gd" id="4_3vvtq"]
+
+[node name="mainmenu" type="Node2D"]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Control" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SoloButton" type="Button" parent="CanvasLayer/Control"]
+layout_mode = 0
+offset_left = 314.0
+offset_top = 100.0
+offset_right = 472.0
+offset_bottom = 163.0
+text = "solo"
+script = ExtResource("1_r3g3c")
+room_scene = ExtResource("2_3vvtq")
+
+[node name="HostButton" type="Button" parent="CanvasLayer/Control"]
+layout_mode = 0
+offset_left = 314.0
+offset_top = 200.0
+offset_right = 472.0
+offset_bottom = 263.0
+text = "host
+"
+script = ExtResource("1_5mbse")
+room_scene = ExtResource("2_3vvtq")
+
+[node name="JoinButton" type="Button" parent="CanvasLayer/Control" node_paths=PackedStringArray("idk")]
+layout_mode = 0
+offset_left = 314.0
+offset_top = 295.0
+offset_right = 472.0
+offset_bottom = 358.0
+text = "join server"
+script = ExtResource("4_3vvtq")
+room_scene = ExtResource("2_3vvtq")
+idk = NodePath("LineEdit")
+
+[node name="LineEdit" type="LineEdit" parent="CanvasLayer/Control/JoinButton"]
+layout_mode = 0
+offset_left = 214.0
+offset_top = 8.0
+offset_right = 582.0
+offset_bottom = 39.0
